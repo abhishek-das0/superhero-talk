@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superhero Tap & Talk</title>
+  <style>
+    :root {
+      --bg: #eff6ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --game: #dc2626;
+      --shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #dbeafe;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .title-wrap { display: flex; align-items: center; gap: 12px; }
+    .title-wrap span { font-size: 36px; }
+    .title-wrap h1 { margin: 0; font-size: 1.5rem; color: #1e3a8a; }
+    .title-wrap p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .count-pill {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .voice-select {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #ffffff;
+      max-width: 210px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-blue { background: var(--accent); color: #fff; }
+    .btn-blue:hover { background: var(--accent-dark); }
+    .btn-red { background: var(--game); color: #fff; }
+    .btn-light { background: #e2e8f0; color: #1e293b; }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+    }
+
+    .game-banner {
+      background: #fef2f2;
+      border: 2px solid #fecaca;
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .game-banner.hidden, .modal.hidden { display: none; }
+    .game-prompt { font-size: 1.35rem; font-weight: 900; color: #991b1b; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+      padding-bottom: 18px;
+    }
+    .hero-card:hover {
+      transform: translateY(-5px);
+      border-color: #93c5fd;
+    }
+    .hero-card.speaking {
+      border-color: var(--accent);
+      background: #eff6ff;
+      transform: scale(1.03);
+    }
+    .hero-card.correct-pick {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .hero-card.wrong-pick {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .hero-art {
+      height: 190px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 86px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-art img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero-name {
+      font-size: 1.24rem;
+      font-weight: 900;
+      margin: 12px 10px 4px;
+      color: #0f172a;
+    }
+    .hero-hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Big Preview Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 24px;
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+    .modal-stage {
+      height: 310px;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 110px;
+    }
+    .modal-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .modal-title { font-size: 1.7rem; font-weight: 900; margin: 0 0 16px; }
+    .modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-wrap">
+      <span>🦸</span>
+      <div>
+        <h1>Superhero Tap & Talk</h1>
+        <p>Tap a picture to zoom in, then press Say Name!</p>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="count-pill" id="heroCountPill">0 Heroes</span>
+      <select id="voiceSelect" class="voice-select" onchange="onVoiceChange()" title="Choose Voice"></select>
+      <button class="btn btn-light" onclick="shuffleHeroes()">🔀 Mix Order</button>
+      <button class="btn btn-red" id="gameModeBtn" onclick="toggleGameMode()">🎮 Listen & Find Game</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="game-banner hidden" id="gameBanner">
+      <div>
+        <div class="game-prompt" id="gamePromptText">Tap: Spider-Man!</div>
+        <div style="font-size: 0.95rem; color: #991b1b; font-weight: 700;" id="gameScoreText">Score: 0</div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-blue" onclick="repeatTarget()">🔊 Say Again</button>
+        <button class="btn btn-light" onclick="toggleGameMode()">Exit Game</button>
+      </div>
+    </div>
+
+    <div class="hero-grid" id="heroGrid"></div>
+  </main>
+
+  <div class="modal hidden" id="previewModal" onclick="if (event.target === this) closePreview()">
+    <div class="modal-box">
+      <div class="modal-stage" id="modalStage"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-actions">
+        <button class="btn btn-blue" id="sayNameBtn" onclick="revealModalName()">🔊 Say Name</button>
+        <button class="btn btn-light" onclick="closePreview()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="heroes-data.js?v=1"></script>
+  <script>
+    const FALLBACK_HEROES = [
+      { id: "spider-man", name: "Spider-Man", emoji: "🕷️", img: null },
+      { id: "batman", name: "Batman", emoji: "🦇", img: null },
+      { id: "superman", name: "Superman", emoji: "🦸", img: null },
+      { id: "wonder-woman", name: "Wonder Woman", emoji: "👸", img: null },
+      { id: "iron-man", name: "Iron Man", emoji: "🤖", img: null },
+      { id: "captain-america", name: "Captain America", emoji: "🛡️", img: null },
+      { id: "thor", name: "Thor", emoji: "⚡", img: null },
+      { id: "hulk", name: "Hulk", emoji: "💪", img: null }
+    ];
+
+    const CARD_COLORS = [
+      "#dbeafe", "#fee2e2", "#fef3c7", "#dcfce7",
+      "#f3e8ff", "#ffedd5", "#e0e7ff", "#ccfbf1"
+    ];
+
+    let activeHeroes = (typeof HEROES_DATA !== "undefined" && Array.isArray(HEROES_DATA) && HEROES_DATA.length > 0)
+      ? [...HEROES_DATA]
+      : [...FALLBACK_HEROES];
+
+    let gameMode = false;
+    let targetHero = null;
+    let gameScore = 0;
+    let currentModalHero = null;
+    let preferredUsVoice = null;
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById("voiceSelect");
+      if (!allVoices.length) return;
+
+      const novelty = /albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox/i;
+      const cleanUsVoices = allVoices.filter(v => /^en[-_]US$/i.test(v.lang) && !novelty.test(v.name));
+      const listToShow = cleanUsVoices.length > 0 ? cleanUsVoices : allVoices.filter(v => /^en/i.test(v.lang));
+
+      select.innerHTML = "";
+      listToShow.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = v.name;
+        select.appendChild(opt);
+      });
+
+      const best =
+        listToShow.find(v => /google us english/i.test(v.name)) ||
+        listToShow.find(v => /samantha \(enhanced\)/i.test(v.name)) ||
+        listToShow.find(v => /samantha|ava|allison|nora|jenny|aria|guy/i.test(v.name)) ||
+        listToShow[0] ||
+        null;
+
+      if (best) {
+        select.value = best.name;
+        preferredUsVoice = best;
+      }
+    }
+
+    function onVoiceChange() {
+      const selectedName = document.getElementById("voiceSelect").value;
+      const voices = window.speechSynthesis.getVoices() || [];
+      preferredUsVoice = voices.find(v => v.name === selectedName) || null;
+      if (preferredUsVoice) {
+        speakText("Spider-Man");
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function speakText(text, cardEl = null) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      if (!preferredUsVoice) populateVoices();
+      if (preferredUsVoice) utter.voice = preferredUsVoice;
+      utter.lang = "en-US";
+      utter.rate = 0.94;
+      utter.pitch = 1.0;
+
+      if (cardEl) {
+        cardEl.classList.add("speaking");
+        utter.onend = () => cardEl.classList.remove("speaking");
+        utter.onerror = () => cardEl.classList.remove("speaking");
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("heroGrid");
+      grid.innerHTML = "";
+      document.getElementById("heroCountPill").textContent = `🦸 ${activeHeroes.length} Heroes`;
+
+      activeHeroes.forEach((hero, idx) => {
+        const card = document.createElement("div");
+        card.className = "hero-card";
+        card.id = `card-${hero.id}`;
+        card.onclick = () => handleCardTap(hero, card, idx);
+
+        const bg = hero.bg || CARD_COLORS[idx % CARD_COLORS.length];
+        const emoji = hero.emoji || "🦸";
+
+        const mediaHtml = hero.img
+          ? `<img src="${hero.img}" alt="${hero.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">${emoji}</span>`
+          : `<span>${emoji}</span>`;
+
+        card.innerHTML = `
+          <div class="hero-art" style="background:${bg};">${mediaHtml}</div>
+          <div class="hero-name">${hero.name}</div>
+          <div class="hero-hint">🔍 Tap to zoom in</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openPreview(hero, bg) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      currentModalHero = hero;
+      const stage = document.getElementById("modalStage");
+      stage.style.background = bg || "#dbeafe";
+      const emoji = hero.emoji || "🦸";
+      stage.innerHTML = hero.img
+        ? `<img src="${hero.img}" alt="${hero.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" /><span style="display:none;">${emoji}</span>`
+        : `<span>${emoji}</span>`;
+      document.getElementById("modalTitle").textContent = hero.name;
+      document.getElementById("sayNameBtn").textContent = "🔊 Say Name";
+      document.getElementById("previewModal").classList.remove("hidden");
+    }
+
+    function revealModalName() {
+      if (!currentModalHero) return;
+      document.getElementById("sayNameBtn").textContent = "🔊 Say Name Again";
+      speakText(currentModalHero.name);
+    }
+
+    function closePreview() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("previewModal").classList.add("hidden");
+      currentModalHero = null;
+    }
+
+    function shuffleHeroes() {
+      for (let i = activeHeroes.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeHeroes[i], activeHeroes[j]] = [activeHeroes[j], activeHeroes[i]];
+      }
+      renderGrid();
+      if (gameMode) pickNewRound();
+    }
+
+    function handleCardTap(hero, cardEl, idx) {
+      if (!gameMode) {
+        const bg = hero.bg || CARD_COLORS[idx % CARD_COLORS.length];
+        openPreview(hero, bg);
+        return;
+      }
+
+      document.querySelectorAll(".hero-card").forEach(c => c.classList.remove("correct-pick", "wrong-pick"));
+      if (targetHero && hero.id === targetHero.id) {
+        gameScore++;
+        cardEl.classList.add("correct-pick");
+        document.getElementById("gameScoreText").textContent = `Score: ${gameScore}`;
+        speakText(`Yay! That is ${hero.name}`, cardEl);
+        setTimeout(pickNewRound, 1400);
+      } else {
+        cardEl.classList.add("wrong-pick");
+        speakText(`That is ${hero.name}. Try finding ${targetHero.name}`);
+      }
+    }
+
+    function toggleGameMode() {
+      gameMode = !gameMode;
+      gameScore = 0;
+      document.getElementById("gameScoreText").textContent = "Score: 0";
+      document.getElementById("gameBanner").classList.toggle("hidden", !gameMode);
+      document.querySelectorAll(".hero-card").forEach(c => c.classList.remove("correct-pick", "wrong-pick"));
+      if (gameMode) pickNewRound();
+    }
+
+    function pickNewRound() {
+      document.querySelectorAll(".hero-card").forEach(c => c.classList.remove("correct-pick", "wrong-pick"));
+      targetHero = activeHeroes[Math.floor(Math.random() * activeHeroes.length)];
+      document.getElementById("gamePromptText").textContent = `Tap: ${targetHero.name}!`;
+      speakText(`Can you tap ${targetHero.name}`);
+    }
+
+    function repeatTarget() {
+      if (!targetHero) return;
+      speakText(`Tap ${targetHero.name}`);
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
