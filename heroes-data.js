@@ -2,331 +2,366 @@ const HEROES_DATA = [
   {
     "id": "spider-man",
     "name": "Spider-Man",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/spider-man.jpg"
   },
   {
     "id": "batman",
     "name": "Batman",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/batman.jpg"
   },
   {
     "id": "superman",
     "name": "Superman",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/superman.jpg"
   },
   {
     "id": "wonder-woman",
     "name": "Wonder Woman",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/wonder-woman.jpg"
   },
   {
     "id": "iron-man",
     "name": "Iron Man",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/iron-man.jpg"
   },
   {
     "id": "captain-america",
     "name": "Captain America",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/captain-america.jpg"
   },
   {
     "id": "thor",
     "name": "Thor",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/thor.jpg"
   },
   {
     "id": "hulk",
     "name": "Hulk",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/hulk.jpg"
   },
   {
     "id": "black-panther",
     "name": "Black Panther",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/black-panther.jpg"
   },
   {
     "id": "flash",
     "name": "Flash",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/flash.jpg"
   },
   {
     "id": "aquaman",
     "name": "Aquaman",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/aquaman.jpg"
-  },
-  {
-    "id": "green-lantern",
-    "name": "Green Lantern",
-    "emoji": "\ud83e\uddb8",
-    "img": "heroes/green-lantern.jpg"
   },
   {
     "id": "wolverine",
     "name": "Wolverine",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/wolverine.jpg"
   },
   {
     "id": "deadpool",
     "name": "Deadpool",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/deadpool.jpg"
   },
   {
     "id": "doctor-strange",
     "name": "Doctor Strange",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/doctor-strange.jpg"
   },
   {
     "id": "black-widow",
     "name": "Black Widow",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/black-widow.jpg"
   },
   {
     "id": "hawkeye",
     "name": "Hawkeye",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/hawkeye.jpg"
   },
   {
     "id": "scarlet-witch",
     "name": "Scarlet Witch",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/scarlet-witch.jpg"
   },
   {
     "id": "vision",
     "name": "Vision",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/vision.jpg"
   },
   {
     "id": "ant-man",
     "name": "Ant-Man",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/ant-man.jpg"
   },
   {
     "id": "wasp",
     "name": "Wasp",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/wasp.jpg"
   },
   {
     "id": "captain-marvel",
     "name": "Captain Marvel",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/captain-marvel.jpg"
   },
   {
     "id": "star-lord",
     "name": "Star-Lord",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/star-lord.jpg"
   },
   {
     "id": "groot",
     "name": "Groot",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/groot.jpg"
   },
   {
     "id": "rocket-raccoon",
     "name": "Rocket Raccoon",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/rocket-raccoon.jpg"
   },
   {
     "id": "gamora",
     "name": "Gamora",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/gamora.jpg"
   },
   {
     "id": "drax",
     "name": "Drax",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/drax.jpg"
   },
   {
     "id": "shang-chi",
     "name": "Shang-Chi",
-    "emoji": "\ud83e\uddb8",
-    "img": null
-  },
-  {
-    "id": "miles-morales",
-    "name": "Miles Morales",
-    "emoji": "\ud83e\uddb8",
-    "img": "heroes/miles-morales.jpg"
+    "img": "heroes/shang-chi.jpg"
   },
   {
     "id": "spider-gwen",
     "name": "Spider-Gwen",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/spider-gwen.jpg"
   },
   {
     "id": "supergirl",
     "name": "Supergirl",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/supergirl.jpg"
   },
   {
     "id": "batgirl",
     "name": "Batgirl",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/batgirl.jpg"
   },
   {
     "id": "robin",
     "name": "Robin",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/robin.jpg"
   },
   {
     "id": "nightwing",
     "name": "Nightwing",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/nightwing.jpg"
   },
   {
     "id": "cyborg",
     "name": "Cyborg",
-    "emoji": "\ud83e\uddb8",
-    "img": null
-  },
-  {
-    "id": "shazam",
-    "name": "Shazam",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/cyborg.jpg"
   },
   {
     "id": "green-arrow",
     "name": "Green Arrow",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/green-arrow.jpg"
   },
   {
     "id": "hawkgirl",
     "name": "Hawkgirl",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/hawkgirl.jpg"
   },
   {
     "id": "martian-manhunter",
     "name": "Martian Manhunter",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/martian-manhunter.jpg"
   },
   {
     "id": "falcon",
     "name": "Falcon",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/falcon.jpg"
   },
   {
     "id": "winter-soldier",
     "name": "Winter Soldier",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/winter-soldier.jpg"
   },
   {
     "id": "war-machine",
     "name": "War Machine",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/war-machine.jpg"
   },
   {
     "id": "daredevil",
     "name": "Daredevil",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/daredevil.jpg"
   },
   {
     "id": "luke-cage",
     "name": "Luke Cage",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/luke-cage.jpg"
   },
   {
     "id": "iron-fist",
     "name": "Iron Fist",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/iron-fist.jpg"
   },
   {
     "id": "jessica-jones",
     "name": "Jessica Jones",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/jessica-jones.jpg"
   },
   {
     "id": "punisher",
     "name": "Punisher",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/punisher.jpg"
   },
   {
     "id": "silver-surfer",
     "name": "Silver Surfer",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/silver-surfer.jpg"
   },
   {
     "id": "mister-fantastic",
     "name": "Mister Fantastic",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/mister-fantastic.jpg"
   },
   {
     "id": "invisible-woman",
     "name": "Invisible Woman",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/invisible-woman.jpg"
   },
   {
     "id": "human-torch",
     "name": "Human Torch",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/human-torch.jpg"
   },
   {
     "id": "thing",
     "name": "Thing",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/thing.jpg"
   },
   {
     "id": "professor-x",
     "name": "Professor X",
-    "emoji": "\ud83e\uddb8",
-    "img": null
+    "img": "heroes/professor-x.jpg"
   },
   {
     "id": "cyclops",
     "name": "Cyclops",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/cyclops.jpg"
   },
   {
     "id": "storm",
     "name": "Storm",
-    "emoji": "\ud83e\uddb8",
     "img": "heroes/storm.jpg"
+  },
+  {
+    "id": "jean-grey",
+    "name": "Jean Grey",
+    "img": "heroes/jean-grey.jpg"
+  },
+  {
+    "id": "beast",
+    "name": "Beast",
+    "img": "heroes/beast.jpg"
+  },
+  {
+    "id": "gambit",
+    "name": "Gambit",
+    "img": "heroes/gambit.jpg"
+  },
+  {
+    "id": "rogue",
+    "name": "Rogue",
+    "img": "heroes/rogue.jpg"
+  },
+  {
+    "id": "nightcrawler",
+    "name": "Nightcrawler",
+    "img": "heroes/nightcrawler.jpg"
+  },
+  {
+    "id": "colossus",
+    "name": "Colossus",
+    "img": "heroes/colossus.jpg"
+  },
+  {
+    "id": "iceman",
+    "name": "Iceman",
+    "img": "heroes/iceman.jpg"
+  },
+  {
+    "id": "cable",
+    "name": "Cable",
+    "img": "heroes/cable.jpg"
+  },
+  {
+    "id": "domino",
+    "name": "Domino",
+    "img": "heroes/domino.jpg"
+  },
+  {
+    "id": "psylocke",
+    "name": "Psylocke",
+    "img": "heroes/psylocke.jpg"
+  },
+  {
+    "id": "ghost-rider",
+    "name": "Ghost Rider",
+    "img": "heroes/ghost-rider.jpg"
+  },
+  {
+    "id": "moon-knight",
+    "name": "Moon Knight",
+    "img": "heroes/moon-knight.jpg"
+  },
+  {
+    "id": "she-hulk",
+    "name": "She-Hulk",
+    "img": "heroes/she-hulk.jpg"
+  },
+  {
+    "id": "nova",
+    "name": "Nova",
+    "img": "heroes/nova.jpg"
+  },
+  {
+    "id": "nebula",
+    "name": "Nebula",
+    "img": "heroes/nebula.jpg"
+  },
+  {
+    "id": "mantis",
+    "name": "Mantis",
+    "img": "heroes/mantis.jpg"
+  },
+  {
+    "id": "blue-beetle",
+    "name": "Blue Beetle",
+    "img": "heroes/blue-beetle.jpg"
+  },
+  {
+    "id": "booster-gold",
+    "name": "Booster Gold",
+    "img": "heroes/booster-gold.jpg"
+  },
+  {
+    "id": "black-canary",
+    "name": "Black Canary",
+    "img": "heroes/black-canary.jpg"
+  },
+  {
+    "id": "zatanna",
+    "name": "Zatanna",
+    "img": "heroes/zatanna.jpg"
+  },
+  {
+    "id": "constantine",
+    "name": "Constantine",
+    "img": "heroes/constantine.jpg"
   }
 ];
